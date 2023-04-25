@@ -10,4 +10,7 @@ body{
 /* Asignarle una imagen al fondo*/
 .bg{
     background-image: url(./img/background.png);
+    background-repeat: no-repeat;/* Para que no se repita la imagen*/
+    width: 1920px;
+    height: 1080px;
 }
