@@ -4,4 +4,10 @@
 /* Asignarle una imagen al cursor*/
 body{
     cursor: url("./img/cursor.png"), auto;
+    background-color: darkolivegreen;
+}
+
+/* Asignarle una imagen al fondo*/
+.bg{
+    background-image: url(./img/background.png);
 }
