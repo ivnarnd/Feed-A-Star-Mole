@@ -45,3 +45,11 @@ body{
     position: relative;
     right: 30px;
 }
+/*estilos para el topo cuando este hambriento*/
+.hungry{
+    cursor: url("./img/cursor-worm.png"), auto; /*cambiar el cursor para que tenga un gusano*/
+}
+/*estilos para cuando el topo no esta*/
+.gone{
+    display: none;
+}
