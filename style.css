@@ -5,6 +5,12 @@
 body{
     cursor: url("./img/cursor.png"), auto;
     background-color: darkolivegreen;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    height: 100vh;/*100% de la altura de la pantalla*/
 }
 
 /* Asignarle una imagen al fondo*/
@@ -13,4 +19,29 @@ body{
     background-repeat: no-repeat;/* Para que no se repita la imagen*/
     width: 1920px;
     height: 1080px;
+    display: flex;
+    flex-wrap: wrap;/*Para que los elementos se acomoden en varias filas*/
+    justify-content: center;
+    align-items: center;
+}
+
+/*estilos para el hoyo del que salen los topos*/
+.hole{
+    background-color: black;
+    border-radius: 50%;
+    overflow: visible;
+    width: 267px;
+    height: 267px;
+}
+/*estilos para el contenedor de los hoyos*/
+.hole-container{
+    width: 25%;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+/*dandole estilos a los topos*/
+.mole{
+    position: relative;
+    right: 30px;
 }
