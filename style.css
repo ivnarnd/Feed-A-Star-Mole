@@ -1,0 +1,7 @@
+*{
+    box-sizing: border-box;
+}
+/* Asignarle una imagen al cursor*/
+body{
+    cursor: url("./img/cursor.png"), auto;
+}
