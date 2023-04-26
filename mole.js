@@ -3,6 +3,14 @@
 function getSadInterval(){
     return Date.now()+1000;
 }
+//funcion para obtener un intervalo de tiempo desaparecido entre 2  a 20 segundos
+function getGoneInterval(){
+    return Date.now() + Math.floor(Math.random()*18000)+2000;
+}
+//funcion para obtener un intervalo de tiempo hambriento entre 0  a 5 segundos
+function getHungryInterval(){
+    return Date.now() + Math.floor(Math.random()*3000)+2000;
+}
 //matriz de elementos de topos
 const moles=[
     {
@@ -66,11 +74,40 @@ const moles=[
         node:document.getElementById("hole-9")
     },
 ];
-
+//funcion para actualizar estado del topo
+function getNextStatus(mole){
+    console.log(mole.status);
+    switch(mole.status){
+        case "sad":            
+            mole.next=getSadInterval();
+            mole.status="leaving";
+            mole.node.children[0].src="./img/mole-leaving.png";
+            break;
+        case "leaving":
+            mole.next=getGoneInterval();
+            mole.status="gone";
+            mole.node.children[0].classList.add("gone");
+            break;
+        case "gone":
+            mole.status="hungry";
+            mole.next=getHungryInterval();
+            mole.node.children[0].classList.add("hungry");
+            mole.node.children[0].classList.remove("gone");
+            mole.node.children[0].src="./img/mole-hungry.png";
+            break;
+        case "hungry":
+            mole.status="sad";
+            mole.next=getSadInterval();
+            mole.node.children[0].classList.remove("hungry");
+            mole.node.children[0].src="./img/mole-sad.png";
+            break;
+    }
+}
 //funcion para obtener un intervalo de tiempo
 let runAgainAt=Date.now()+100;
 
 function nextFrame(){
+   
     const now = Date.now();
     if(runAgainAt <= now){
 
@@ -79,7 +116,9 @@ function nextFrame(){
                 getNextStatus(moles[i]);
             }
         }
-        requestAnimationFrame(nextFrame);
+        runAgainAt=now+100;
     }
+    requestAnimationFrame(nextFrame);
 
 };
+nextFrame();
