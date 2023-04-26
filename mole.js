@@ -78,7 +78,9 @@ const moles=[
 function getNextStatus(mole){
     console.log(mole.status);
     switch(mole.status){
-        case "sad":            
+
+        case "sad":
+        case "fed":         
             mole.next=getSadInterval();
             mole.status="leaving";
             mole.node.children[0].src="./img/mole-leaving.png";
@@ -103,6 +105,18 @@ function getNextStatus(mole){
             break;
     }
 }
+//funcion para alimentar al topo
+function feed(event){
+    if(event.target.tagName !== "IMG" || !event.target.classList.contains("hungry")){
+        return;
+    }
+    const mole=moles[parseInt(event.target.dataset.index)];
+    mole.status="fed";
+    mole.next=getSadInterval();
+    mole.node.children[0].classList.remove("hungry");
+    mole.node.children[0].src="./img/mole-fed.png";
+   
+}
 //funcion para obtener un intervalo de tiempo
 let runAgainAt=Date.now()+100;
 
@@ -121,4 +135,7 @@ function nextFrame(){
     requestAnimationFrame(nextFrame);
 
 };
+//añadir un evento click a cada topo
+document.querySelector(".bg").addEventListener("click",feed);
+//llamar a la funcion nextFrame
 nextFrame();
