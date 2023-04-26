@@ -142,6 +142,7 @@ function feed(event){
         mole.node.children[0].src="./img/mole-fed.png";
         score++;//aumentar puntuacion
     }
+    document.querySelector(".worm-container").style.width=`${10*score}%`;//actualizar barra de puntuacion
     if(score>=10){//si la puntuacion es mayor o igual a 10
         win();//llamar a la funcion win
     }
