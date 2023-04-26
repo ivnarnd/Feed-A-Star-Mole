@@ -57,3 +57,17 @@ body{
 .hide{
     display: none;
 }
+/*Estilos para el contador de puntos*/
+/*caja que contiene el contenedor  del gusano*/
+.worm-box{
+    width: 1660px;
+}
+/*contenedor de la imagen del gusano*/
+.worm-container{
+    width: 5%;
+    overflow: hidden;
+}
+/*imagen del gusano*/
+.worm{
+    width: 1660px;
+}
