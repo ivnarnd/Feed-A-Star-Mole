@@ -53,3 +53,7 @@ body{
 .gone{
     display: none;
 }
+/*estilo cuando no quiero  mostrar una seccion*/
+.hide{
+    display: none;
+}

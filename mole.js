@@ -1,4 +1,6 @@
 //codigo js de la pagina mole.html
+//puntuacion inicial
+let score=0;
 //funcion para obtener un intervalo de tiempo 
 function getSadInterval(){
     return Date.now()+1000;
@@ -115,7 +117,17 @@ function feed(event){
     mole.next=getSadInterval();
     mole.node.children[0].classList.remove("hungry");
     mole.node.children[0].src="./img/mole-fed.png";
+
+    score++;//aumentar puntuacion
+    if(score>=10){//si la puntuacion es mayor o igual a 10
+        win();//llamar a la funcion win
+    }
    
+}
+//funcion para mostrar mensaje de ganador
+function win(){
+    document.querySelector(".bg").classList.add("hide"); //ocultar fondo
+    document.querySelector(".win").classList.remove("hide");//mostrar mensaje de ganador
 }
 //funcion para obtener un intervalo de tiempo
 let runAgainAt=Date.now()+100;
