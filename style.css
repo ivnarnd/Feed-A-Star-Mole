@@ -66,6 +66,7 @@ body{
 .worm-container{
     width: 5%;
     overflow: hidden;
+    transition: width 0.5s ease-in-out;/*transicion para que se vea mas suave el cambio de tamaño*/
 }
 /*imagen del gusano*/
 .worm{
