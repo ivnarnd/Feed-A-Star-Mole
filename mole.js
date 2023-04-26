@@ -13,6 +13,10 @@ function getGoneInterval(){
 function getHungryInterval(){
     return Date.now() + Math.floor(Math.random()*3000)+2000;
 }
+//funcion para determinar si el topo es rey
+function getKingStatus(){
+    return Math.random()>0.9;
+}
 //matriz de elementos de topos
 const moles=[
     {
@@ -85,7 +89,11 @@ function getNextStatus(mole){
         case "fed":         
             mole.next=getSadInterval();
             mole.status="leaving";
-            mole.node.children[0].src="./img/mole-leaving.png";
+            if(mole.king){ //si el topo es rey
+                mole.node.children[0].src="./img/king-mole-leaving.png";
+            }else{
+                mole.node.children[0].src="./img/mole-leaving.png";
+            }
             break;
         case "leaving":
             mole.next=getGoneInterval();
@@ -94,16 +102,26 @@ function getNextStatus(mole){
             break;
         case "gone":
             mole.status="hungry";
+            mole.king=getKingStatus();//determinar si el topo es rey
             mole.next=getHungryInterval();
             mole.node.children[0].classList.add("hungry");
             mole.node.children[0].classList.remove("gone");
-            mole.node.children[0].src="./img/mole-hungry.png";
+            if(mole.king){
+                mole.node.children[0].src="./img/king-mole-hungry.png";
+            }else{
+
+                mole.node.children[0].src="./img/mole-hungry.png";
+            }
             break;
         case "hungry":
             mole.status="sad";
             mole.next=getSadInterval();
             mole.node.children[0].classList.remove("hungry");
-            mole.node.children[0].src="./img/mole-sad.png";
+            if(mole.king){
+            mole.node.children[0].src="./img/king-mole-sad.png";
+            }else{
+                mole.node.children[0].src="./img/mole-sad.png";
+            }
             break;
     }
 }
@@ -116,9 +134,14 @@ function feed(event){
     mole.status="fed";
     mole.next=getSadInterval();
     mole.node.children[0].classList.remove("hungry");
-    mole.node.children[0].src="./img/mole-fed.png";
-
-    score++;//aumentar puntuacion
+    if(mole.king){  
+        score+=2;//aumentar puntuacion
+        mole.node.children[0].src="./img/king-mole-fed.png";
+    }else{
+        
+        mole.node.children[0].src="./img/mole-fed.png";
+        score++;//aumentar puntuacion
+    }
     if(score>=10){//si la puntuacion es mayor o igual a 10
         win();//llamar a la funcion win
     }
